@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:80"
+    environment:
+      - HOST=clickhouse-server # Nom du service ClickHouse sur le réseau externe
+      - DATABASE=APARTMENTS
+      - PORT=8123
+      - frontend_origin=http://localhost:3000
+    networks:
+      - app-network
+      - data-pipeline_apt-dp
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_BASE_URL=http://localhost:8000/api/data
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+  data-pipeline_apt-dp:
+    external: true

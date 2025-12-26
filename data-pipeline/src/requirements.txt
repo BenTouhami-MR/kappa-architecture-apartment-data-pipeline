@@ -1,0 +1,26 @@
+# Core Data Pipeline Dependencies
+
+# Kafka & Streaming
+kafka-python==2.3.0
+
+# Spark Processing
+pyspark==3.5.7
+
+# ClickHouse Database
+clickhouse-connect==0.8.6
+
+# Data Processing
+pandas==2.2.2
+pyarrow==18.0.0
+
+# HDFS Storage
+hdfs==2.7.3
+
+# Configuration & Environment
+python-dotenv==1.0.1
+pydantic-settings==2.6.1
+
+# APIs & External Services
+cohere==5.8.1
+requests==2.32.3
+beautifulsoup4==4.12.3  
